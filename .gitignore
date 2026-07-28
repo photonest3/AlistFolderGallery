@@ -1,0 +1,11 @@
+nul
+
+# ---- CEF 参考/回退（webview2_host）下的大型构建产物与 IDE 缓存，不纳入版本库 ----
+webview2_host/.vs/
+webview2_host/**/*.ipch
+webview2_host/**/AppPackages/
+webview2_host/**/bin/
+webview2_host/**/libcef.dll
+webview2_host/**/*.msix
+webview2_host/**/*.msixupload
+webview2_host/**/*.appx

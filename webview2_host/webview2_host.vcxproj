@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    PhotoNest WebView2 宿主（替代原 cefclient）
+    ───────────────────────────────────────────
+    1) 打开本工程后，VS 会提示“还原 NuGet 包”，确认还原（或右键→
+       管理 NuGet 包 → 安装 Microsoft.Web.WebView2）。包会自动定义
+       $(WebView2Include) / $(WebView2Lib) 并链接 WebView2Loader。
+    2) 部署时把 webui/dist 放到 exe 同级的 webui/dist 目录。
+    3) 本工程直接编译 httpd 的源文件，无需单独引用 photonest_httpd.lib。
+  -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-0001-4EF0-8A1B-2C3D4E5F6070}</ProjectGuid>
+    <RootNamespace>webview2_host</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>C++17</LanguageStandard>
+      <AdditionalIncludeDirectories>../httpd;../httpd/thirdparty;../photol/photol;$(WebView2Include);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;UNICODE;_UNICODE;NDEBUG;CPPHTTPLIB_HTTP_ONLY;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(WebView2Lib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>WebView2Loader.dll.lib;kernel32.lib;user32.lib;gdi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;advapi32.lib;ws2_32.lib;crypt32.lib;comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="MainWindow.cpp" />
+    <ClCompile Include="..\httpd\HttpServer.cpp" />
+    <ClCompile Include="..\httpd\SchemeBackend.cpp" />
+    <ClCompile Include="..\photol\photol\Blowfish.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\httpd\HttpServer.h" />
+    <ClInclude Include="..\httpd\SchemeBackend.h" />
+    <ClInclude Include="..\httpd\BackendApi.h" />
+    <ClInclude Include="..\photol\photol\Blowfish.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- WebView2 NuGet：还原后由包自动导入并定义 $(WebView2Include)/$(WebView2Lib) -->
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\Microsoft.Web.WebView2.1.0.2792.45\build\native\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.2792.45\build\native\Microsoft.Web.WebView2.targets')" />
+  </ImportGroup>
+</Project>

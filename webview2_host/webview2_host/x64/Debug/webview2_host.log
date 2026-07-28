@@ -1,0 +1,1 @@
+﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppCommon.targets(375,9): error MSB4184: 无法计算表达式“"C++17".Substring(6)”。startIndex cannot be larger than length of string. Parameter name: startIndex
